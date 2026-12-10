@@ -13,6 +13,7 @@ obj/
 .env
 .env.*
 !.env.example
+!.env.wsl.example
 
 # Logs
 *.log

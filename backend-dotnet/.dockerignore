@@ -1,0 +1,10 @@
+.git
+bin
+obj
+.vs
+.vscode
+.env
+.env.*
+!.env.wsl.example
+*.log
+*.user

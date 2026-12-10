@@ -1,0 +1,27 @@
+services:
+  portfolio_web_static:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    container_name: portfolio_web_static
+    restart: unless-stopped
+    expose:
+      - "80"
+    ports:
+      - "127.0.0.1:8088:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - mini_vps_net
+
+networks:
+  mini_vps_net:
+    external: true
