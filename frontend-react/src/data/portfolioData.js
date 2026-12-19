@@ -16,6 +16,8 @@ const projectImages = {
   liebeB2B: `${cleanBase}media/projects/liebe-b2b.png`,
   quizzy: `${cleanBase}media/projects/quizzy.png`,
   snackStation: `${cleanBase}media/projects/snackstation.png`,
+  inertiaShowdownGameplay: `${cleanBase}media/projects/inertia-showdown-gameplay.png`,
+  inertiaShowdownPage: `${cleanBase}media/projects/inertia-showdown.png`,
 };
 
 const certificateImages = {
@@ -43,11 +45,11 @@ const galleryItem = (url, alt, caption, type = "image") => ({
 
 export const profile = {
   name: "Dandi Prayogatama",
-  title: "Technical Support L2 | UI/UX Designer | Creative Technologist",
+  title: "Full-Stack Developer | Technical Support L2 | Creative Technologist",
   headline:
-    "I design intuitive user experiences and engineer reliable technical solutions.",
+    "I engineer full-stack digital products and maintain reliable technical systems.",
   subheadline:
-    "Bridging human-centered design, IT operations, web engineering, data thinking, and multimedia execution for products that feel clear, stable, and useful.",
+    "Building end-to-end web applications, operational tools, interactive games, and dependable IT systems from interface to backend and deployment.",
   location: "Jakarta, Indonesia",
   email: "dandi@gmail.com",
   phone: "0815-9933-123",
@@ -60,11 +62,11 @@ export const profile = {
 
 export const expertise = [
   {
-    title: "UI/UX & Product Design",
-    eyebrow: "Research to Prototype",
+    title: "Full-Stack Web & App Development",
+    eyebrow: "End-to-End Engineering",
     description:
-      "Turning user pain points into clear digital flows through research, persona development, wireframing, and high-fidelity web & mobile prototyping.",
-    tools: ["Figma", "Wireframing", "Usability Testing", "Design Systems"],
+      "Designing and developing complete web applications from responsive frontends to APIs, SQL databases, and self-hosted Docker deployments.",
+    tools: ["React / Next.js", "Node.js / .NET", "Laravel / SQL", "Docker"],
   },
   {
     title: "IT Systems & Technical Support",
@@ -89,7 +91,7 @@ export const projects = [
     title: "Occasio — Digital Wedding Invitation Platform",
     summary:
       "Editorial digital wedding invitation platform featuring customizable event invitations, guest RSVP management, and a self-hosted admin dashboard.",
-    category: "UI/UX Design",
+    category: "Full-Stack Development",
     workType: "personal",
     year: "2026",
     type: "Personal Product & Web Platform",
@@ -109,7 +111,7 @@ export const projects = [
       "Many digital invitation templates feel cluttered, generic, or overly dependent on third-party SaaS lock-in, making customization and guest RSVP management cumbersome.",
     solution:
       "Crafted a calm editorial design system with serif typography, curated invitation previews, and a self-hosted invitation builder backed by SQLite and Docker.",
-    role: "Full-Stack Developer & UI/UX Designer",
+    role: "Full-Stack Developer",
     responsibilities: [
       "Editorial visual direction and landing page design",
       "Invitation template system and live preview experience",
@@ -241,7 +243,7 @@ export const projects = [
     title: "Liebe Pyrus — Corporate Merchandise & B2B Catalog",
     summary:
       "Corporate merchandise and custom souvenir B2B showcase featuring a 3-layer digital product catalog, seminar kit packages, quality standards, and inquiry workflows.",
-    category: "UI/UX Design",
+    category: "Full-Stack Development",
     workType: "freelance",
     year: "2026",
     type: "B2B Company Profile & Catalog",
@@ -261,7 +263,7 @@ export const projects = [
       "Corporate procurement teams need fast access to MOQ clarity, product categories, in-house printing capabilities, and direct quotation channels.",
     solution:
       "Structured a warm, high-trust B2B storefront with popular product cards, 3-layer catalog browsing, seminar kit highlights, and streamlined consultation CTAs.",
-    role: "Web Designer & Frontend Developer",
+    role: "Full-Stack Web Developer",
     responsibilities: [
       "B2B visual identity and conversion-focused landing layout",
       "3-layer product catalog structure and seminar kit showcase",
@@ -355,7 +357,7 @@ export const projects = [
       "Manual honesty-canteen tallying causes calculation errors and slow checkout during busy office breaks.",
     solution:
       "Designed a bold Neo-Brutalist storefront with real product photography, instant category tabs, Mode Simple toggle, and a sticky real-time checkout total bar.",
-    role: "UI/UX Designer & Frontend Developer",
+    role: "Full-Stack Web Developer",
     responsibilities: [
       "Neo-Brutalist retro-paper visual styling and micro-interactions",
       "36-item photographed snack catalog with search and category tabs",
@@ -377,153 +379,204 @@ export const projects = [
     displayOrder: 6,
   },
   {
-    id: "peduli-donasi",
-    slug: "peduli-donasi",
-    title: "Peduli Donasi — Donation Application",
+    id: "malaysia-college-reg",
+    slug: "topalumniglobal-malaysia-college",
+    title: "TopAlumniGlobal — Malaysia Study Consulting Platform",
     summary:
-      "End-to-end UI/UX case study and Laravel web platform for a donation flow that helps donors contribute goods to social foundations transparently.",
-    category: "UI/UX Design",
-    workType: "personal",
-    year: "2023",
-    type: "Thesis Project",
-    visualLabel: "UI/UX case study & Laravel repo",
+      "Full-stack education consulting platform helping Indonesian students explore Malaysian universities, accommodation guidance, student activities, and consultation registration.",
+    category: "Full-Stack Development",
+    workType: "freelance",
+    year: "2025 - 2026",
+    type: "Freelance Web Platform",
+    visualLabel: "Full-Stack Consulting Platform",
     image: placeholderImages.uiux,
     video: "",
     gallery: [
       galleryItem(
         placeholderImages.uiux,
-        "Concept visual for Peduli Donasi",
-        "UI/UX thesis project and Laravel web implementation connecting donors with verified social foundations."
+        "TopAlumniGlobal Malaysia university consulting web platform",
+        "Full-stack Node.js + PostgreSQL + Docker education consulting platform for Indonesian students studying in Malaysia."
       ),
     ],
     context:
-      "Designed an end-to-end donation application for my Computer Science thesis at Bina Nusantara University to help donors contribute goods to social foundations in a simpler, more accessible way.",
+      "Developed TopAlumniGlobal (MalaysiaCollegeReg) as a freelance full-stack web platform presenting Malaysian university options, student accommodation guidance, activity galleries, and consultation workflows.",
+    problem:
+      "Prospective Indonesian students and parents needed one trustworthy portal to compare Malaysian campuses, accommodation options, and direct registration consultations.",
+    solution:
+      "Built an end-to-end web application with structured university pages, student gallery, consultation forms, PostgreSQL backend, security tests, and Docker WSL2 / GitHub Pages deployment.",
+    role: "Full-Stack Developer (Freelance)",
+    responsibilities: [
+      "End-to-end frontend and Node.js backend architecture",
+      "PostgreSQL database integration and security testing",
+      "University directory, accommodation guide, and consultation flows",
+      "Docker deployment and GitHub Pages publishing",
+    ],
+    tools: ["Node.js", "PostgreSQL", "Docker", "JavaScript", "GitHub Pages"],
+    results: [
+      "Delivered a complete freelance education consulting platform with automated security checks.",
+      "Streamlined university discovery and student consultation pathways into one web experience.",
+    ],
+    lessonsLearned: [
+      "Information-heavy education portals need clear section hierarchy so parents and students can find guidance quickly.",
+    ],
+    githubUrl: "https://github.com/dandirayo/MalaysiaCollegeReg",
+    liveDemoUrl: "https://dandirayo.github.io/MalaysiaCollegeReg/",
+    links: [],
+    featured: false,
+    displayOrder: 7,
+  },
+  {
+    id: "peduli-donasi",
+    slug: "peduli-donasi",
+    title: "Peduli Donasi — Goods Donation Web Platform",
+    summary:
+      "Full-stack Laravel web platform and thesis project for a goods donation flow that connects donors with social foundations transparently.",
+    category: "Full-Stack Development",
+    workType: "personal",
+    year: "2023 - 2026",
+    type: "Thesis & Full-Stack Project",
+    visualLabel: "Full-Stack Laravel Web Platform",
+    image: placeholderImages.uiux,
+    video: "",
+    gallery: [
+      galleryItem(
+        placeholderImages.uiux,
+        "Peduli Donasi full-stack web platform",
+        "Full-stack thesis project built with Laravel and Docker connecting donors with verified social foundations."
+      ),
+    ],
+    context:
+      "Developed Peduli Donasi end-to-end for my Computer Science thesis at Bina Nusantara University to help donors contribute physical goods to social foundations transparently.",
     problem:
       "People who want to donate physical goods often face unclear donation flows, fragmented foundation information, and low transparency around validation status.",
     solution:
-      "Created a user-friendly donation flow with accessible layouts, foundation discovery, social engagement touchpoints, and clearer status tracking for donated goods.",
-    role: "End-to-End UI/UX Designer & Developer",
+      "Built a full-stack Laravel web application with accessible layouts, foundation discovery, donation submission workflows, and clearer status tracking for donated goods.",
+    role: "Full-Stack Developer",
     responsibilities: [
-      "User research & persona development",
-      "Wireframing & high-fidelity prototyping",
-      "Usability-focused interface design",
-      "Web implementation with Laravel & Docker",
+      "End-to-end system design, database modeling, and Laravel implementation",
+      "Responsive web interface and donor-foundation workflows",
+      "Foundation catalog, campaign pages, and donation status tracking",
+      "Docker PHP-FPM packaging and GitHub Pages showcase setup",
     ],
-    tools: ["Figma", "Laravel", "UI Research", "Prototype", "Accessibility"],
+    tools: ["Laravel", "PHP", "MySQL", "Docker", "Full-Stack Web"],
     results: [
-      "Completed end-to-end thesis product from user research through functional web repository.",
-      "Clarified donation status and foundation information in the interface.",
+      "Completed end-to-end thesis application from architecture through working Laravel web platform.",
+      "Clarified donation status and foundation information across the full donor journey.",
     ],
     lessonsLearned: [
       "Donation products need trust signals and clear status feedback.",
       "Physical-good donation flows should reduce ambiguity before users commit to an action.",
     ],
     githubUrl: "https://github.com/dandirayo/peduli-donasi",
-    liveDemoUrl: "",
+    liveDemoUrl: "https://dandirayo.github.io/peduli-donasi/",
     links: [],
     featured: false,
-    displayOrder: 7,
+    displayOrder: 8,
   },
   {
     id: "android-paraphrasing-app",
     slug: "android-paraphrasing-app",
-    title: "FRASA — Android Paraphrasing & Literacy Application",
+    title: "FRASA (Parafrasa Remark) — Reading & Paraphrasing App",
     summary:
-      "Bangkit Academy 2021 capstone project combining Android UI/UX design, usability testing, and TensorFlow extractive text summarization.",
-    category: "UI/UX Design",
+      "Bangkit Academy 2021 capstone and full-stack remake combining Android Kotlin app, TensorFlow extractive text summarization, and web demo.",
+    category: "Full-Stack Development",
     workType: "intern",
-    year: "2021",
+    year: "2021 - 2026",
     type: "Bangkit Academy / Kampus Merdeka",
-    visualLabel: "Android UI/UX & Bangkit Capstone",
+    visualLabel: "Bangkit Capstone & Parafrasa Remake",
     image: placeholderImages.uiux,
     video: "",
     gallery: [
       galleryItem(
         placeholderImages.uiux,
-        "Android UI/UX design concept for FRASA paraphrasing and literacy application",
-        "Android UI/UX exploration and capstone architecture for FRASA (Bangkit 2021 Mobile Development Path)."
+        "FRASA / Parafrasa Remark full-stack reading and text summarization application",
+        "Bangkit 2021 Mobile Development capstone and Parafrasa_Remark remake combining Android, TensorFlow summarization, and web demo."
       ),
     ],
     certificateIds: ["bangkit-2021-md", "dicoding-jetpack-pro", "dicoding-android-fundamental"],
     context:
-      "Conducted user research, Android UI/UX design, and Mobile Development collaboration for FRASA (Team Potato Tech), a Bangkit 2021 capstone app improving Indonesian reading literacy.",
+      "Built FRASA (Team Potato Tech) during Bangkit 2021 Mobile Development Path and refreshed it in Parafrasa_Remark, helping Indonesian readers adjust text length and summarize articles with TensorFlow.",
     problem:
-      "Users needed a simple Android reading and text-paraphrasing companion that adapts text length to reading retention without feeling intimidating.",
+      "Users needed a simple reading and text-paraphrasing companion that adapts text length to reading retention without feeling intimidating.",
     solution:
-      "Built wireframes and interactive prototypes aligned with Android design guidelines, refined flows through usability testing, and integrated with ML/Cloud backend services.",
-    role: "Mobile Development Path & UI/UX Designer",
+      "Developed the Android client, API integration, and refreshed web/Docker services in Parafrasa_Remark backed by TensorFlow extractive summarization.",
+    role: "Mobile & Full-Stack Developer (Bangkit Cohort)",
     responsibilities: [
-      "User research and usability testing",
-      "Android UI flow design and wireframes",
-      "Interactive Figma prototype",
-      "Android Kotlin / Jetpack collaboration with ML & Cloud peers",
+      "Android Kotlin / Jetpack app development and interface implementation",
+      "Integration with ML summarization and backend database APIs",
+      "Full repository remake (Parafrasa_Remark) with Docker & web demo",
+      "Usability testing and cross-track collaboration with ML & Cloud peers",
     ],
-    tools: ["Figma", "Kotlin", "Android Design Guidelines", "Usability Testing"],
+    tools: ["Kotlin", "Android", "Python / TensorFlow", "Docker", "Full-Stack"],
     results: [
-      "Graduated from Bangkit Academy 2021 Mobile Development Path with a working capstone repository.",
-      "Completed 5 Dicoding Android developer certifications alongside the capstone.",
+      "Graduated from Bangkit Academy 2021 Mobile Development Path with a working capstone.",
+      "Refactored and modernized the project in Parafrasa_Remark for clean local and web deployment.",
     ],
     lessonsLearned: [
-      "Mobile reading and writing tools need low-friction input and clean, readable output states.",
+      "Reading and writing tools need low-friction input and clean, readable output states.",
       "Cross-disciplinary collaboration between Mobile, ML, and Cloud requires crisp API contracts.",
     ],
-    githubUrl: "https://github.com/dandirayo/FRASA",
-    liveDemoUrl: "",
+    githubUrl: "https://github.com/dandirayo/Parafrasa_Remark",
+    liveDemoUrl: "https://dandirayo.github.io/Parafrasa_Remark/",
     links: [
-      { label: "Parafrasa Remark Repo", url: "https://github.com/dandirayo/Parafrasa_Remark" },
+      { label: "FRASA Original Capstone Repo", url: "https://github.com/dandirayo/FRASA" },
     ],
     featured: false,
-    displayOrder: 8,
+    displayOrder: 9,
   },
   {
     id: "agate-game-prototype",
     slug: "agate-game-prototype",
-    title: "Interactive Game Prototype & DenzGames Launcher",
+    title: "Inertia Showdown — Unity Game & DenzGames Launcher",
     summary:
-      "Prototype-focused game development from Agate Academy & Indienesia Game Festival, plus a .NET 8 WPF Windows launcher hosting 5 Unity games.",
+      "Published 2D pixel-art story & action Unity game (Inertia Showdown on itch.io) built during Agate Academy & Indienesia Game Festival, plus a .NET 8 WPF launcher.",
     category: "Video & Game",
     workType: "intern",
     year: "2021 - 2026",
-    type: "PT. Agate International & Personal",
-    visualLabel: "Unity Game Prototype & WPF Launcher",
-    image: placeholderImages.creative,
+    type: "PT. Agate International & Potato Production",
+    visualLabel: "Inertia Showdown Gameplay (itch.io)",
+    image: projectImages.inertiaShowdownGameplay,
     video: "",
     gallery: [
       galleryItem(
-        placeholderImages.creative,
-        "Interactive game prototype and DenzGames Unity launcher visual",
-        "Unity C# game prototypes developed during Agate Academy and packaged with the DenzGames .NET 8 WPF launcher."
+        projectImages.inertiaShowdownGameplay,
+        "Inertia Showdown pixel-art gameplay screenshot showing ACT 1 Chapter 1 dialogue with Ezra",
+        "In-game pixel-art kitchen scene from Inertia Showdown (ACT 1: Chapter 1) featuring quest tracker and character dialogue system."
+      ),
+      galleryItem(
+        projectImages.inertiaShowdownPage,
+        "Inertia Showdown official itch.io release page by Potato Production",
+        "Published game page on itch.io showcasing competition achievements, trailer, download package, and team credits."
       ),
     ],
     certificateIds: ["agate-completion-2022", "agate-score-2022", "indienesia-2022"],
     context:
-      "Translated game concepts into design documents, Figma UI prototypes, and Unity C# interactive games during Agate Academy internship, later packaged with a custom .NET 8 WPF launcher (DenzGames).",
+      "Developed and published Inertia Showdown with Potato Production during Agate Academy (Kampus Merdeka) and exhibited at Indienesia Game Festival 2022, alongside building the DenzGames .NET 8 WPF Windows launcher for 5 Unity games.",
     problem:
-      "Raw gameplay ideas needed to become testable prototypes with readable interfaces, clear character behavior, and an easy way to launch multiple Unity builds.",
+      "Raw gameplay ideas needed to become a complete, playable story-driven game with readable dialogue UI, quest progression, and a seamless Windows launcher.",
     solution:
-      "Designed interfaces and characters in Figma, documented game design specs, implemented mechanics in Unity C#, exhibited at Indienesia Game Festival, and built DenzGames WPF launcher.",
-    role: "Game Programmer & Prototype Designer",
+      "Implemented core gameplay, dialogue/quest UI, and C# systems in Unity, published the playable build on itch.io, and engineered a custom .NET 8 WPF launcher.",
+    role: "Game Programmer & Full-Stack Game Developer",
     responsibilities: [
-      "Game concept documentation (GDD)",
-      "Interface and character prototyping in Figma",
-      "Unity implementation and C# scripting",
-      "Playtesting, debugging, and festival exhibition",
-      ".NET 8 WPF game launcher engineering (DenzGames)",
+      "Unity C# gameplay programming, quest logic, and dialogue UI systems",
+      "Game concept documentation (GDD) and interactive prototyping",
+      "Playtesting, debugging, itch.io release, and festival exhibition",
+      ".NET 8 WPF Windows launcher engineering (DenzGames)",
     ],
-    tools: ["Unity", "C#", ".NET 8 WPF", "Figma", "Game Design Document"],
+    tools: ["Unity", "C#", ".NET 8 WPF", "itch.io", "Game Design Document"],
     results: [
-      "Completed Agate Academy Independent Study in Game Development and exhibited at Indienesia Game Festival 2022.",
-      "Built DenzGames, a Windows WPF launcher packaging 5 playable Unity game projects.",
+      "Published Inertia Showdown publicly on itch.io (potatoprod.itch.io/inertia-showdown) and exhibited at Indienesia Game Festival 2022.",
+      "Completed Agate Academy Independent Study in Game Development and packaged 5 Unity projects in DenzGames.",
     ],
     lessonsLearned: [
-      "Prototype scope needs to be tight enough for fast playtesting iterations.",
-      "Game UI decisions become clearer when tested inside an actual interaction loop.",
+      "Tight scope and early playtesting make story-driven indie games far more polished.",
+      "Game UI decisions become clearer when tested inside an actual gameplay loop.",
     ],
     githubUrl: "https://github.com/dandirayo/DenzGames",
-    liveDemoUrl: "",
+    liveDemoUrl: "https://potatoprod.itch.io/inertia-showdown",
     links: [],
-    featured: false,
-    displayOrder: 9,
+    featured: true,
+    displayOrder: 10,
   },
   {
     id: "bni-l2-operations",
@@ -842,11 +895,11 @@ export const certificates = [
 
 export const skillGroups = [
   {
-    title: "UI/UX Design & Prototyping",
-    level: "Project & Certified Experience",
+    title: "Full-Stack Web & Product Engineering",
+    level: "Full-Stack Production Experience",
     usage:
-      "Used for research, PACT analysis, wireframes, high-fidelity prototypes, editorial web interfaces, and portfolio case studies.",
-    tools: "Figma, Canva, Adobe Photoshop, Adobe Illustrator",
+      "Used for building complete web applications end-to-end: responsive React/Next.js frontends, Node.js/.NET/Laravel APIs, SQL databases, and Docker deployments.",
+    tools: "React 19, Next.js, TypeScript, Node.js, ASP.NET Core, Laravel, PostgreSQL, MySQL, SQLite, Docker",
   },
   {
     title: "IT Support, Infrastructure & Web Engineering",

@@ -36,7 +36,7 @@ function About() {
                 I believe great technology should not only work perfectly in the background. It should also feel clear, accessible, and natural for the human using it.
               </p>
               <p>
-                I hold a Bachelor's degree in Computer Science from Bina Nusantara University and build my career across UI/UX design, L2 technical support, web engineering, game prototyping, data analytics, and multimedia production. My strength is connecting user-facing clarity with technical execution.
+                I hold a Bachelor's degree in Computer Science from Bina Nusantara University and build my career across full-stack web & application development, L2 technical support, game development, data analytics, and multimedia production. My strength is delivering end-to-end products from interface to backend and reliable operations.
               </p>
               <div className="d-flex flex-wrap gap-3 mt-4">
                 {profile.cvUrl && (

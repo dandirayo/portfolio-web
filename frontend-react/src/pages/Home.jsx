@@ -35,7 +35,7 @@ function Home() {
             </div>
             <div className="showcase-side" aria-hidden="true"><span>✦</span><span>✦</span><span>♡</span></div>
             <div className="showcase-bottom">
-              <span>UI / UX DESIGN</span><i></i><span>TECHNICAL SUPPORT L2</span><i></i><span>CREATIVE TECHNOLOGY</span>
+              <span>FULL-STACK DEVELOPMENT</span><i></i><span>TECHNICAL SUPPORT L2</span><i></i><span>CREATIVE TECHNOLOGY</span>
             </div>
           </div>
           {portrait.isPlaceholder && <p className="visual-disclaimer">Profile artwork is a conceptual illustration while a personal photo is being prepared.</p>}
@@ -102,7 +102,7 @@ function Home() {
                     <Link to="/contact" className="mini-pill mini-pill-blue">CONTACT</Link>
                   </div>
                 </div>
-                <div className="profile-feature-footer">DESIGN <span>✦</span> SUPPORT <span>✦</span> CREATIVE</div>
+                <div className="profile-feature-footer">FULL-STACK <span>✦</span> SUPPORT <span>✦</span> CREATIVE</div>
               </article>
             </div>
           </div>

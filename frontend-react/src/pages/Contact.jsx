@@ -19,7 +19,7 @@ function Contact() {
                 align="left"
                 eyebrow="Contact"
                 title="Let's build or optimize something great together."
-                description="Available for UI/UX design, technical support consulting, systems integration projects, and multimedia collaboration."
+                description="Available for full-stack web & application development, technical support consulting, systems integration projects, and multimedia collaboration."
               />
               {isLoading && <DataStateBanner>Loading contact details...</DataStateBanner>}
               {!isLoading && source === "local" && !isDemoMode && (

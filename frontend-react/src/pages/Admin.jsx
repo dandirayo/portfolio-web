@@ -180,7 +180,7 @@ const makeNewProject = (nextOrder) => ({
   displayOrder: nextOrder,
   title: "Untitled Project",
   summary: "Draft project summary.",
-  category: "UI/UX Design",
+  category: "Full-Stack Development",
   year: "Draft",
   type: "Case Study",
   visualLabel: "Project visual",

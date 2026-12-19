@@ -1,9 +1,9 @@
 export const projectCategories = [
   {
-    value: "UI/UX Design",
-    label: "UI/UX Design",
-    description: "Research, user flows, and usable prototypes.",
-    shortDescription: "Research to prototype",
+    value: "Full-Stack Development",
+    label: "Full-Stack Development",
+    description: "End-to-end web apps, APIs, databases, and responsive interfaces.",
+    shortDescription: "End-to-end web & apps",
     tone: "mint",
   },
   {
