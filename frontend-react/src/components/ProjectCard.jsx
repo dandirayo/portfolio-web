@@ -7,8 +7,8 @@ function ProjectCard({ project }) {
   const slug = project.slug || project.id;
   const isPlaceholder = project.image?.includes("/media/placeholders/");
   const evidenceLinks = [
-    project.githubUrl && { label: "GitHub", url: project.githubUrl },
     project.liveDemoUrl && { label: "Live Demo", url: project.liveDemoUrl },
+    project.githubUrl && { label: "GitHub", url: project.githubUrl },
     ...(project.links ?? []).filter((link) => link.url),
   ].filter(Boolean);
   const primaryEvidenceLink = evidenceLinks[0];

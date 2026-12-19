@@ -1,11 +1,13 @@
+import { useState } from "react";
 import SectionTitle from "../components/SectionTitle";
 import { usePortfolioData } from "../hooks/usePortfolioData";
 import { getProfileVisual } from "../utils/profileVisual";
 
 function About() {
   const { data } = usePortfolioData();
-  const { profile, skillGroups, timeline } = data;
+  const { profile, skillGroups, timeline, certificates = [] } = data;
   const portrait = getProfileVisual(profile);
+  const [selectedCert, setSelectedCert] = useState(null);
 
   return (
     <main className="page-shell">
@@ -34,7 +36,7 @@ function About() {
                 I believe great technology should not only work perfectly in the background. It should also feel clear, accessible, and natural for the human using it.
               </p>
               <p>
-                I hold a Bachelor's degree in Computer Science from Bina Nusantara University and build my career across UI/UX design, L2 technical support, game prototyping, data analytics, and multimedia production. My strength is connecting user-facing clarity with technical execution.
+                I hold a Bachelor's degree in Computer Science from Bina Nusantara University and build my career across UI/UX design, L2 technical support, web engineering, game prototyping, data analytics, and multimedia production. My strength is connecting user-facing clarity with technical execution.
               </p>
               <div className="d-flex flex-wrap gap-3 mt-4">
                 {profile.cvUrl && (
@@ -45,6 +47,11 @@ function About() {
                 {profile.linkedin && (
                   <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-outline-dark rounded-pill px-4">
                     LinkedIn
+                  </a>
+                )}
+                {profile.github && (
+                  <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-outline-dark rounded-pill px-4">
+                    GitHub
                   </a>
                 )}
               </div>
@@ -94,6 +101,79 @@ function About() {
           </div>
         </div>
       </section>
+
+      {certificates.length > 0 && (
+        <section id="certificates" className="section-padding pt-0">
+          <div className="container">
+            <SectionTitle
+              align="left"
+              eyebrow="Certificates & Credentials"
+              title="Verified training, internships, and technical credentials."
+              description="Click any certificate to inspect the full credential."
+            />
+            <div className="cert-grid">
+              {certificates.map((cert) => (
+                <article className="editorial-card cert-card" key={cert.id}>
+                  <button
+                    type="button"
+                    className="cert-thumb-btn"
+                    onClick={() => setSelectedCert(cert)}
+                    aria-label={`View full certificate: ${cert.title}`}
+                  >
+                    <img src={cert.image} alt={cert.title} loading="lazy" />
+                    <span className="cert-zoom-badge">VIEW FULL ↗</span>
+                  </button>
+                  <div className="cert-card-body">
+                    <div className="cert-meta">
+                      <span>{cert.category}</span>
+                      <span>{cert.year}</span>
+                    </div>
+                    <h3>{cert.title}</h3>
+                    <p className="cert-issuer">{cert.issuer}</p>
+                    <p className="cert-summary">{cert.summary}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {selectedCert && (
+        <div
+          className="cert-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCert.title}
+          onClick={() => setSelectedCert(null)}
+        >
+          <div className="cert-lightbox-panel" onClick={(event) => event.stopPropagation()}>
+            <div className="cert-lightbox-header">
+              <div>
+                <span className="micro-label">{selectedCert.issuer} · {selectedCert.year}</span>
+                <h3>{selectedCert.title}</h3>
+              </div>
+              <button
+                type="button"
+                className="cert-lightbox-close"
+                onClick={() => setSelectedCert(null)}
+                aria-label="Close certificate preview"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="cert-lightbox-media">
+              <img src={selectedCert.image} alt={selectedCert.title} />
+            </div>
+            <div className="cert-lightbox-footer">
+              <p className="mb-0">{selectedCert.summary}</p>
+              <a href={selectedCert.image} target="_blank" rel="noreferrer" className="btn btn-dark rounded-pill px-4">
+                Open Original ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

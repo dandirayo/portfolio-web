@@ -42,6 +42,7 @@ const normalizePortfolioData = (data) => {
     projects,
     skillGroups: (data?.skillGroups ?? portfolioData.skillGroups).map(normalizeSkillGroup),
     timeline: data?.timeline ?? portfolioData.timeline,
+    certificates: data?.certificates?.length ? data.certificates : portfolioData.certificates,
   };
 };
 
