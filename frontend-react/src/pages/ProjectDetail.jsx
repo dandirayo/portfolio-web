@@ -3,7 +3,7 @@ import SectionTitle from "../components/SectionTitle";
 import DataStateBanner from "../components/DataStateBanner";
 import { usePortfolioData } from "../hooks/usePortfolioData";
 import { isDemoMode } from "../config/api";
-import { getCategoryLabel } from "../data/projectCategories";
+import { getCategoryLabel, getWorkTypeLabel } from "../data/projectCategories";
 import { useComingSoon } from "../hooks/useComingSoon";
 
 function DetailList({ title, items }) {
@@ -26,7 +26,11 @@ function ProjectDetail() {
   const { openComingSoon } = useComingSoon();
   const { data, isLoading, source } = usePortfolioData();
   const projects = data.projects ?? [];
+  const allCertificates = data.certificates ?? [];
   const project = projects.find((item) => item.slug === slug || item.id === slug);
+  const relatedCertificates = (project?.certificateIds ?? [])
+    .map((certId) => allCertificates.find((cert) => cert.id === certId))
+    .filter(Boolean);
 
   if (isLoading) {
     return (
@@ -99,7 +103,12 @@ function ProjectDetail() {
             </div>
             <div className="col-lg-4">
               <div className="detail-meta">
-                <span>{project.year}</span>
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <span>{project.year}</span>
+                  <span className={`detail-work-badge work-type-${project.workType || "personal"}`}>
+                    {getWorkTypeLabel(project.workType)}
+                  </span>
+                </div>
                 <strong>{project.type}</strong>
                 <p>{project.role}</p>
               </div>
@@ -186,6 +195,37 @@ function ProjectDetail() {
               )}
             </section>
           </div>
+
+          {relatedCertificates.length > 0 && (
+            <section className="detail-panel detail-certificates-panel mt-4">
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <span className="micro-label">SUPPORTING CREDENTIALS</span>
+                  <h2 className="mb-0">Related Certificates</h2>
+                </div>
+                <Link to="/about#certificates" className="btn btn-outline-dark btn-sm rounded-pill px-3">
+                  All Certificates ↗
+                </Link>
+              </div>
+              <div className="detail-cert-list">
+                {relatedCertificates.map((cert) => (
+                  <a
+                    key={cert.id}
+                    href={cert.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="detail-cert-item"
+                  >
+                    <img src={cert.image} alt={cert.title} loading="lazy" />
+                    <div>
+                      <strong>{cert.title}</strong>
+                      <small>{cert.issuer} · {cert.year}</small>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="next-work">
             <SectionTitle

@@ -22,5 +22,31 @@ export const projectCategories = [
   },
 ];
 
+export const projectWorkTypes = [
+  {
+    value: "All",
+    label: "All Types",
+    shortLabel: "All",
+  },
+  {
+    value: "personal",
+    label: "Personal & Product",
+    shortLabel: "Personal Project",
+  },
+  {
+    value: "intern",
+    label: "Intern Project",
+    shortLabel: "Intern Project",
+  },
+  {
+    value: "freelance",
+    label: "Freelance & Work",
+    shortLabel: "Freelance & Work",
+  },
+];
+
 export const getCategoryLabel = (value) =>
   projectCategories.find((category) => category.value === value)?.label || value;
+
+export const getWorkTypeLabel = (value) =>
+  projectWorkTypes.find((item) => item.value === value)?.shortLabel || "Project";

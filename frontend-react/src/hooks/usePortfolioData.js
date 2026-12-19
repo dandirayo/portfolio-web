@@ -3,6 +3,18 @@ import axios from "axios";
 import { apiEndpoints, isDemoMode } from "../config/api";
 import { portfolioData } from "../data/portfolioData";
 
+const inferWorkType = (project) => {
+  if (project?.workType) return project.workType;
+  const text = `${project?.type || ""} ${project?.role || ""}`.toLowerCase();
+  if (text.includes("intern") || text.includes("bangkit") || text.includes("kampus merdeka") || text.includes("agate") || text.includes("reycom")) {
+    return "intern";
+  }
+  if (text.includes("freelance") || text.includes("b2b") || text.includes("bank negara indonesia")) {
+    return "freelance";
+  }
+  return "personal";
+};
+
 const normalizeProject = (project) => {
   const slug = project?.slug || project?.id || "";
 
@@ -10,6 +22,7 @@ const normalizeProject = (project) => {
     ...project,
     id: project?.id || slug,
     slug,
+    workType: inferWorkType(project),
     summary: project?.summary || project?.context || "",
     image: project?.image || "",
     video: project?.video || "",
@@ -21,6 +34,7 @@ const normalizeProject = (project) => {
     githubUrl: project?.githubUrl || "",
     liveDemoUrl: project?.liveDemoUrl || "",
     links: project?.links ?? [],
+    certificateIds: project?.certificateIds ?? [],
     displayOrder: project?.displayOrder ?? project?.sortOrder ?? 999,
   };
 };

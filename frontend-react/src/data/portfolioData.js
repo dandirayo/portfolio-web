@@ -9,9 +9,10 @@ const placeholderImages = {
 };
 
 const projectImages = {
-  occasioWedding: `${cleanBase}media/projects/occasio-wedding.png`,
-  idolaOne: `${cleanBase}media/projects/idola-one.png`,
-  nextKerja: `${cleanBase}media/projects/nextkerja.png`,
+  occasioWedding: `${cleanBase}media/projects/digital-web-wedding.png`,
+  idolaOne: `${cleanBase}media/projects/idola-one-dashboard.png`,
+  idolaOneSignIn: `${cleanBase}media/projects/idola-one-signin.png`,
+  nextKerja: `${cleanBase}media/projects/nextkerja-dashboard.png`,
   liebeB2B: `${cleanBase}media/projects/liebe-b2b.png`,
   quizzy: `${cleanBase}media/projects/quizzy.png`,
   snackStation: `${cleanBase}media/projects/snackstation.png`,
@@ -89,6 +90,7 @@ export const projects = [
     summary:
       "Editorial digital wedding invitation platform featuring customizable event invitations, guest RSVP management, and a self-hosted admin dashboard.",
     category: "UI/UX Design",
+    workType: "personal",
     year: "2026",
     type: "Personal Product & Web Platform",
     visualLabel: "Live GitHub Pages screenshot",
@@ -137,6 +139,7 @@ export const projects = [
     summary:
       "Multi-business laundry operational & POS web application with role-based Owner and Staff dashboards, order tracking, inventory alerts, cashflow, and shift management.",
     category: "IT & Data",
+    workType: "personal",
     year: "2026",
     type: "Web Operational & POS System",
     visualLabel: "Live Owner Dashboard screenshot",
@@ -147,6 +150,11 @@ export const projects = [
         projectImages.idolaOne,
         "Idola One Owner Dashboard screenshot",
         "Role-based Owner dashboard displaying daily order KPIs, revenue summary, low-stock alerts, order activity chart, and action items."
+      ),
+      galleryItem(
+        projectImages.idolaOneSignIn,
+        "Idola One role switcher sign-in screen",
+        "Preview sign-in screen allowing instant switching between Owner, Cashier, Washing, and Ironing operational roles."
       ),
     ],
     context:
@@ -185,6 +193,7 @@ export const projects = [
     summary:
       "Offline-first B2B enterprise Applicant Tracking System and Resume Library with dual themes, bilingual ID/EN support, stage filters, CSV import, and recruitment analytics.",
     category: "IT & Data",
+    workType: "personal",
     year: "2026",
     type: "B2B Enterprise Web App",
     visualLabel: "Live ATS Dashboard screenshot",
@@ -233,6 +242,7 @@ export const projects = [
     summary:
       "Corporate merchandise and custom souvenir B2B showcase featuring a 3-layer digital product catalog, seminar kit packages, quality standards, and inquiry workflows.",
     category: "UI/UX Design",
+    workType: "freelance",
     year: "2026",
     type: "B2B Company Profile & Catalog",
     visualLabel: "Live B2B Landing Page screenshot",
@@ -279,6 +289,7 @@ export const projects = [
     summary:
       "Interactive web platform combining personality assessments (MBTI, Big Five, RIASEC, Attachment Style), mini games, shareable profile cards, and blind chat.",
     category: "Video & Game",
+    workType: "personal",
     year: "2026",
     type: "Interactive Web App",
     visualLabel: "Live Quizzy App screenshot",
@@ -325,6 +336,7 @@ export const projects = [
     summary:
       "Self-contained Neo-Brutalist / retro-paper honesty-canteen storefront with 36 photographed snack items, category filters, search, and instant cart checkout.",
     category: "Video & Game",
+    workType: "personal",
     year: "2026",
     type: "Interactive Web Storefront",
     visualLabel: "Live Snack Station screenshot",
@@ -371,6 +383,7 @@ export const projects = [
     summary:
       "End-to-end UI/UX case study and Laravel web platform for a donation flow that helps donors contribute goods to social foundations transparently.",
     category: "UI/UX Design",
+    workType: "personal",
     year: "2023",
     type: "Thesis Project",
     visualLabel: "UI/UX case study & Laravel repo",
@@ -418,18 +431,20 @@ export const projects = [
     summary:
       "Bangkit Academy 2021 capstone project combining Android UI/UX design, usability testing, and TensorFlow extractive text summarization.",
     category: "UI/UX Design",
+    workType: "intern",
     year: "2021",
     type: "Bangkit Academy / Kampus Merdeka",
-    visualLabel: "Bangkit 2021 certified capstone",
-    image: certificateImages.bangkit,
+    visualLabel: "Android UI/UX & Bangkit Capstone",
+    image: placeholderImages.uiux,
     video: "",
     gallery: [
       galleryItem(
-        certificateImages.bangkit,
-        "Bangkit 2021 Mobile Development certificate",
-        "Official Bangkit Academy 2021 Mobile Development Path certificate (Google, GoTo, Traveloka)."
+        placeholderImages.uiux,
+        "Android UI/UX design concept for FRASA paraphrasing and literacy application",
+        "Android UI/UX exploration and capstone architecture for FRASA (Bangkit 2021 Mobile Development Path)."
       ),
     ],
+    certificateIds: ["bangkit-2021-md", "dicoding-jetpack-pro", "dicoding-android-fundamental"],
     context:
       "Conducted user research, Android UI/UX design, and Mobile Development collaboration for FRASA (Team Potato Tech), a Bangkit 2021 capstone app improving Indonesian reading literacy.",
     problem:
@@ -467,23 +482,20 @@ export const projects = [
     summary:
       "Prototype-focused game development from Agate Academy & Indienesia Game Festival, plus a .NET 8 WPF Windows launcher hosting 5 Unity games.",
     category: "Video & Game",
+    workType: "intern",
     year: "2021 - 2026",
     type: "PT. Agate International & Personal",
-    visualLabel: "Agate Academy & Indienesia Game Festival",
-    image: certificateImages.agateCompletion,
+    visualLabel: "Unity Game Prototype & WPF Launcher",
+    image: placeholderImages.creative,
     video: "",
     gallery: [
       galleryItem(
-        certificateImages.agateCompletion,
-        "Agate Academy Studi Independen Pengembangan Game certificate",
-        "Official completion certificate for Studi Independen Pengembangan Game at Agate Academy (Kampus Merdeka)."
-      ),
-      galleryItem(
-        certificateImages.indienesia,
-        "Indienesia Game Festival 2022 Exhibition certificate",
-        "Exhibition participant certificate at Indienesia Game Festival 2022 (BGDC BINUS University)."
+        placeholderImages.creative,
+        "Interactive game prototype and DenzGames Unity launcher visual",
+        "Unity C# game prototypes developed during Agate Academy and packaged with the DenzGames .NET 8 WPF launcher."
       ),
     ],
+    certificateIds: ["agate-completion-2022", "agate-score-2022", "indienesia-2022"],
     context:
       "Translated game concepts into design documents, Figma UI prototypes, and Unity C# interactive games during Agate Academy internship, later packaged with a custom .NET 8 WPF launcher (DenzGames).",
     problem:
@@ -520,6 +532,7 @@ export const projects = [
     summary:
       "Non-sensitive case study framing L2 support work: troubleshooting, escalation handling, patch testing, monitoring, and cross-team coordination.",
     category: "IT & Data",
+    workType: "freelance",
     year: "2025 - Present",
     type: "PT. Bank Negara Indonesia",
     visualLabel: "Non-sensitive L2 operations study",
@@ -568,18 +581,20 @@ export const projects = [
     summary:
       "Certified G2Academy Data Analyst program covering SQL data cleaning, exploratory analysis, Python scripting, predictive modeling, and Tableau visualization.",
     category: "IT & Data",
+    workType: "personal",
     year: "Certified Program",
     type: "G2Academy (Pra-Kerja)",
-    visualLabel: "G2Academy Data Analyst certificate",
-    image: certificateImages.g2DataAnalyst,
+    visualLabel: "SQL, Python & Tableau Analytics",
+    image: placeholderImages.itData,
     video: "",
     gallery: [
       galleryItem(
-        certificateImages.g2DataAnalyst,
-        "G2Academy Data Analyst Certificate",
-        "Verified Data Analyst certificate from G2Academy covering SQL, Python, Machine Learning basics, and Tableau."
+        placeholderImages.itData,
+        "Data analytics and predictive modeling workflow visual",
+        "Data cleaning, exploratory analysis, Python predictive modeling, and Tableau dashboard project workflow."
       ),
     ],
+    certificateIds: ["g2academy-data-analyst"],
     context:
       "Completed intensive Data Analyst training applying SQL data cleaning, exploratory data analysis, Python scripting, machine learning basics, and Tableau visualization.",
     problem:
@@ -615,18 +630,20 @@ export const projects = [
     summary:
       "Production-oriented design work for print materials at PT. Reycom Document Solusi, supported by Excel-based warehouse data organization.",
     category: "Video & Game",
+    workType: "intern",
     year: "2024",
     type: "PT. Reycom Document Solusi",
-    visualLabel: "Verified Internship Certificate",
-    image: certificateImages.reycomWarehouse,
+    visualLabel: "Print Layout & Warehouse Production",
+    image: placeholderImages.creative,
     video: "",
     gallery: [
       galleryItem(
-        certificateImages.reycomWarehouse,
-        "Warehouse Design Internship certificate at PT. Reycom Document Solusi",
-        "Official internship certificate for Warehouse Design at PT. Reycom Document Solusi (Aug – Nov 2024)."
+        placeholderImages.creative,
+        "Print production and warehouse design workflow visual",
+        "Print layout refinement (envelopes, folders, certificates, covers) and Excel warehouse data workflow at PT. Reycom Document Solusi."
       ),
     ],
+    certificateIds: ["reycom-warehouse-2024"],
     context:
       "Designed and prepared envelope, map, certificate, case, and cover materials while organizing warehouse data in Excel during my internship at PT. Reycom Document Solusi.",
     problem:
@@ -662,6 +679,7 @@ export const projects = [
     summary:
       "Short-form video production and editing work for music/event social media content, covering Sony A7 Mark II camera operation and post-production.",
     category: "Video & Game",
+    workType: "freelance",
     year: "2024",
     type: "Rich Music Freelance",
     visualLabel: "Short-form video & social media",

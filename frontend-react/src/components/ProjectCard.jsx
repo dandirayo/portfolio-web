@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { getCategoryLabel } from "../data/projectCategories";
+import { getCategoryLabel, getWorkTypeLabel } from "../data/projectCategories";
 import { useComingSoon } from "../hooks/useComingSoon";
 
 function ProjectCard({ project }) {
   const { openComingSoon } = useComingSoon();
   const slug = project.slug || project.id;
   const isPlaceholder = project.image?.includes("/media/placeholders/");
+  const workType = project.workType || "personal";
   const evidenceLinks = [
     project.liveDemoUrl && { label: "Live Demo", url: project.liveDemoUrl },
     project.githubUrl && { label: "GitHub", url: project.githubUrl },
@@ -23,6 +24,7 @@ function ProjectCard({ project }) {
         ) : (
           <span className="project-visual-empty" aria-hidden="true">✦</span>
         )}
+        <span className={`project-work-badge work-type-${workType}`}>{getWorkTypeLabel(workType)}</span>
         <span className="project-visual-label">{isPlaceholder ? "CONCEPT VISUAL · " : ""}{project.visualLabel || "PROJECT VISUAL"}</span>
       </div>
       <div className="project-card-body">

@@ -4,7 +4,12 @@ import SectionTitle from "../components/SectionTitle";
 import DataStateBanner from "../components/DataStateBanner";
 import { usePortfolioData } from "../hooks/usePortfolioData";
 import { isDemoMode } from "../config/api";
-import { projectCategories, getCategoryLabel } from "../data/projectCategories";
+import {
+  projectCategories,
+  projectWorkTypes,
+  getCategoryLabel,
+  getWorkTypeLabel,
+} from "../data/projectCategories";
 
 function Portfolio() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -12,8 +17,12 @@ function Portfolio() {
   const projects = data.projects ?? [];
   const searchQuery = searchParams.get("q") || "";
   const requestedCategory = searchParams.get("category");
+  const requestedTrack = searchParams.get("track");
   const activeFilter = projectCategories.some((item) => item.value === requestedCategory)
     ? requestedCategory
+    : "All";
+  const activeTrack = projectWorkTypes.some((item) => item.value === requestedTrack)
+    ? requestedTrack
     : "All";
   const selectedCategory = projectCategories.find((item) => item.value === activeFilter);
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -32,26 +41,40 @@ function Portfolio() {
     setSearchParams(next);
   };
 
+  const updateTrack = (value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === "All") next.delete("track");
+    else next.set("track", value);
+    setSearchParams(next);
+  };
+
   const filteredProjects = projects.filter((project) => {
     const matchesFilter = activeFilter === "All" || project.category === activeFilter;
+    const matchesTrack = activeTrack === "All" || project.workType === activeTrack;
     const searchableText = [
       project.title,
       project.summary,
       project.category,
       getCategoryLabel(project.category),
+      getWorkTypeLabel(project.workType),
       project.year,
       project.type,
       project.role,
       ...(project.tools ?? []),
     ].join(" ").toLowerCase();
 
-    return matchesFilter && (!normalizedQuery || searchableText.includes(normalizedQuery));
+    return matchesFilter && matchesTrack && (!normalizedQuery || searchableText.includes(normalizedQuery));
   });
 
   const categoryOptions = [
     { value: "All", label: "All projects", description: "Browse every case study.", tone: "lemon" },
     ...projectCategories,
   ];
+
+  const activeHeading = [
+    activeFilter === "All" ? "All case studies" : getCategoryLabel(activeFilter),
+    activeTrack !== "All" ? `· ${getWorkTypeLabel(activeTrack)}` : "",
+  ].filter(Boolean).join(" ");
 
   return (
     <main className="page-shell">
@@ -62,7 +85,7 @@ function Portfolio() {
             title={selectedCategory?.label || "Find the work that matters to you."}
             description={selectedCategory
               ? `${selectedCategory.description} Open a case study to see the problem, my role, the solution, and available evidence.`
-              : "Choose a discipline, then open a case study for the problem, my role, the solution, and available evidence."}
+              : "Choose a discipline or project type (Personal, Intern, Freelance), then open a case study for the problem, my role, and solution."}
           />
 
           <div className="portfolio-controls">
@@ -72,7 +95,7 @@ function Portfolio() {
                 type="search"
                 value={searchQuery}
                 onChange={(event) => updateSearch(event.target.value)}
-                placeholder="Try Figma, Unity, support, or analytics"
+                placeholder="Try React, Figma, intern, freelance, or Unity"
               />
             </label>
             <p className="portfolio-count">{filteredProjects.length} of {projects.length} case studies</p>
@@ -89,13 +112,41 @@ function Portfolio() {
               >
                 <span className="category-option-title">{category.label}</span>
                 <small>{category.description}</small>
-                <span className="category-option-count">{category.value === "All" ? projects.length : projects.filter((project) => project.category === category.value).length} PROJECTS <span aria-hidden="true">↗︎</span></span>
+                <span className="category-option-count">
+                  {category.value === "All"
+                    ? projects.filter((project) => activeTrack === "All" || project.workType === activeTrack).length
+                    : projects.filter((project) => project.category === category.value && (activeTrack === "All" || project.workType === activeTrack)).length} PROJECTS <span aria-hidden="true">↗︎</span>
+                </span>
               </button>
             ))}
           </div>
 
+          <div className="portfolio-track-bar" role="group" aria-label="Filter projects by engagement type">
+            <span className="micro-label">PROJECT TYPE</span>
+            <div className="portfolio-track-pills">
+              {projectWorkTypes.map((track) => {
+                const count = track.value === "All"
+                  ? projects.filter((project) => activeFilter === "All" || project.category === activeFilter).length
+                  : projects.filter((project) => project.workType === track.value && (activeFilter === "All" || project.category === activeFilter)).length;
+
+                return (
+                  <button
+                    key={track.value}
+                    type="button"
+                    className={`track-pill track-pill-${track.value} ${activeTrack === track.value ? "is-active" : ""}`}
+                    aria-pressed={activeTrack === track.value}
+                    onClick={() => updateTrack(track.value)}
+                  >
+                    <span>{track.label}</span>
+                    <small>{count}</small>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="portfolio-results-heading" aria-live="polite">
-            <div><span className="micro-label">NOW SHOWING</span><h2>{activeFilter === "All" ? "All case studies" : getCategoryLabel(activeFilter)}</h2></div>
+            <div><span className="micro-label">NOW SHOWING</span><h2>{activeHeading}</h2></div>
             <span>{filteredProjects.length} {filteredProjects.length === 1 ? "PROJECT" : "PROJECTS"}</span>
           </div>
 
@@ -110,7 +161,7 @@ function Portfolio() {
           ) : (
             <div className="empty-state">
               <h3>No matching projects.</h3>
-              <p>Try another field or search term.</p>
+              <p>Try another field, project type, or search term.</p>
               <button type="button" className="button-outline" onClick={() => setSearchParams({})}>SHOW ALL PROJECTS</button>
             </div>
           )}
